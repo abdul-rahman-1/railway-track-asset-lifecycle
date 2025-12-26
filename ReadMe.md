@@ -164,13 +164,6 @@ This project is part of Smart India Hackathon 2025.
 **Abdul Rahman**  
 Smart India Hackathon 2025
 
----
-
-## 📞 Support
-
-- **Quick Help:** See [QUICKSTART.md](QUICKSTART.md)
-- **Security Issues:** See [SECURITY.md](SECURITY.md)
-- **Design Details:** See [FRONTEND_IMPROVEMENTS.md](FRONTEND_IMPROVEMENTS.md)
 
 ---
 
