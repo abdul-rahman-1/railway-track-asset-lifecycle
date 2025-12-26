@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inspect Unit – {{ record.unique_id }}</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        :root {
+            --primary-color: #1e40af;
+            --secondary-color: #0f766e;
+            --success-color: #16a34a;
+            --warning-color: #ea580c;
+            --danger-color: #dc2626;
+            --light-bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --border-light: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--warning-color) 0%, #d97706 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(234, 88, 12, 0.15);
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 0.95rem;
+            opacity: 0.95;
+            margin: 0;
+        }
+
+        .main-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .card-modern {
+            background: var(--card-bg);
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 40px;
+        }
+
+        .card-modern h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: var(--warning-color);
+        }
+
+        /* Info box */
+        .info-section {
+            background: var(--light-bg);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .info-section-title {
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid var(--border-light);
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .info-value {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-family: 'Monaco', 'Courier New', monospace;
+        }
+
+        /* Form */
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .form-section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--warning-color);
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border-light);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .form-select {
+            border: 2px solid var(--border-light);
+            border-radius: 10px;
+            padding: 14px 16px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+        }
+
+        .form-select:focus {
+            border-color: var(--warning-color);
+            background-color: white;
+            box-shadow: 0 0 0 0.2rem rgba(234, 88, 12, 0.1);
+            outline: none;
+        }
+
+        .form-select option {
+            color: var(--text-dark);
+            background: white;
+        }
+
+        /* Health indicator */
+        .health-visual {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .health-option {
+            padding: 12px;
+            border-radius: 10px;
+            border: 2px solid var(--border-light);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .health-option:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .health-option-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .health-option-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        .health-100 { color: var(--success-color); border-color: var(--success-color); }
+        .health-80 { color: #ca8a04; border-color: #ca8a04; }
+        .health-50 { color: var(--warning-color); border-color: var(--warning-color); }
+        .health-failed { color: var(--danger-color); border-color: var(--danger-color); }
+
+        /* Buttons */
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .btn-custom {
+            flex: 1;
+            padding: 14px 24px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(135deg, var(--warning-color) 0%, #d97706 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(234, 88, 12, 0.3);
+        }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(234, 88, 12, 0.4);
+        }
+
+        .btn-secondary-custom {
+            background: var(--light-bg);
+            color: var(--secondary-color);
+            border: 2px solid var(--secondary-color);
+        }
+
+        .btn-secondary-custom:hover {
+            background: var(--secondary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Alert */
+        .info-alert {
+            background: #eff6ff;
+            border-left: 4px solid var(--primary-color);
+            padding: 16px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 640px) {
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .card-modern {
+                padding: 24px;
+            }
+
+            .health-visual {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn-custom {
+                width: 100%;
+            }
+
+            .info-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔍 Inspect Unit</h1>
+        <p>Update asset health and inspection status</p>
+    </div>
+
+    <div class="main-container">
+        <div class="card-modern">
+            <h2>{{ record.unique_id }}</h2>
+
+            <div class="info-alert">
+                💡 <strong>Inspection Record:</strong> Update the health status and inspection date will be automatically recorded in the system.
+            </div>
+
+            <!-- Current Information -->
+            <div class="info-section">
+                <div class="info-section-title">📋 Current Asset Information</div>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">📦 Type</span>
+                        <span class="info-value">{{ record.type }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">📅 Manufactured</span>
+                        <span class="info-value">{{ record.DOM }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">📍 Installed</span>
+                        <span class="info-value">{{ record.DOI or 'Pending' }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">❤️ Current Health</span>
+                        <span class="info-value">{{ record.health }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">💼 Vendor</span>
+                        <span class="info-value">{{ record.metadata.vendor }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">📍 Lot</span>
+                        <span class="info-value">{{ record.metadata.lot }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inspection Form -->
+            <form method="POST" id="inspectionForm">
+                <div class="form-section">
+                    <div class="form-section-title">📊 Health Assessment</div>
+                    
+                    <div class="form-group">
+                        <label for="health">
+                            <span style="color: var(--danger-color);">*</span> Select Health Status
+                        </label>
+                        <select name="health" id="health" class="form-select" required onchange="updateHealthDisplay()">
+                            <option value="" disabled selected>Choose health status...</option>
+                            <option value="100%">100% - Perfect Condition</option>
+                            <option value="80%">80% - Minor Wear</option>
+                            <option value="50%">50% - Significant Wear</option>
+                            <option value="Failed">Failed - Not Serviceable</option>
+                        </select>
+                    </div>
+
+                    <!-- Health Visual Guide -->
+                    <div class="health-visual">
+                        <div class="health-option health-100" onclick="setHealth('100%')">
+                            <div class="health-option-label">Perfect</div>
+                            <div class="health-option-value">100%</div>
+                        </div>
+                        <div class="health-option health-80" onclick="setHealth('80%')">
+                            <div class="health-option-label">Minor Wear</div>
+                            <div class="health-option-value">80%</div>
+                        </div>
+                        <div class="health-option health-50" onclick="setHealth('50%')">
+                            <div class="health-option-label">Significant Wear</div>
+                            <div class="health-option-value">50%</div>
+                        </div>
+                        <div class="health-option health-failed" onclick="setHealth('Failed')">
+                            <div class="health-option-label">Failed</div>
+                            <div class="health-option-value">✗</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="button-group">
+                    <button type="submit" class="btn-custom btn-primary-custom">
+                        ✅ Update Inspection
+                    </button>
+                    <a href="{{ url_for('view_record', unique_id=record.unique_id) }}" class="btn-custom btn-secondary-custom">
+                        ← Back
+                    </a>
+                </div>
+            </form>
+
+            <!-- Footer -->
+            <div style="margin-top: 30px; padding: 16px; background: var(--light-bg); border-radius: 10px; font-size: 0.85rem; color: var(--text-muted); text-align: center;">
+                <p>Inspection timestamp will be recorded automatically with this update</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        function setHealth(value) {
+            document.getElementById('health').value = value;
+            updateHealthDisplay();
+        }
+
+        function updateHealthDisplay() {
+            const select = document.getElementById('health');
+            const value = select.value;
+            
+            // Reset all options
+            document.querySelectorAll('.health-option').forEach(opt => {
+                opt.style.opacity = '0.6';
+                opt.style.borderWidth = '2px';
+            });
+
+            // Highlight selected
+            if (value === '100%') {
+                document.querySelectorAll('.health-option')[0].style.opacity = '1';
+                document.querySelectorAll('.health-option')[0].style.borderWidth = '3px';
+            } else if (value === '80%') {
+                document.querySelectorAll('.health-option')[1].style.opacity = '1';
+                document.querySelectorAll('.health-option')[1].style.borderWidth = '3px';
+            } else if (value === '50%') {
+                document.querySelectorAll('.health-option')[2].style.opacity = '1';
+                document.querySelectorAll('.health-option')[2].style.borderWidth = '3px';
+            } else if (value === 'Failed') {
+                document.querySelectorAll('.health-option')[3].style.opacity = '1';
+                document.querySelectorAll('.health-option')[3].style.borderWidth = '3px';
+            }
+        }
+
+        document.getElementById('inspectionForm').addEventListener('submit', function(e) {
+            if (!document.getElementById('health').value) {
+                e.preventDefault();
+                alert('Please select a health status');
+                return;
+            }
+        });
+
+        // Initialize display
+        updateHealthDisplay();
+    </script>
+</body>
+</html>

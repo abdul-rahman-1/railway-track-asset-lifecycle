@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Railway Track Fittings – Vendor System</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        :root {
+            --primary-color: #1e40af;
+            --secondary-color: #0f766e;
+            --accent-color: #ea580c;
+            --success-color: #16a34a;
+            --warning-color: #ea580c;
+            --danger-color: #dc2626;
+            --light-bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --border-light: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #1e3a8a 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(30, 64, 175, 0.15);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            margin: 0;
+            font-weight: 300;
+        }
+
+        .badge-sih {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-top: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Main container */
+        .main-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Card */
+        .card-modern {
+            background: var(--card-bg);
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 40px;
+            margin-bottom: 30px;
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+
+        .card-modern:hover {
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .card-modern h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card-modern h2::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 24px;
+            background: var(--primary-color);
+            border-radius: 3px;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+        }
+
+        .form-control, .form-select {
+            border: 2px solid var(--border-light);
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            background-color: white;
+            box-shadow: 0 0 0 0.2rem rgba(30, 64, 175, 0.1);
+            outline: none;
+        }
+
+        .form-control::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-select option {
+            color: var(--text-dark);
+            background: white;
+        }
+
+        .form-select option:disabled {
+            color: var(--text-muted);
+        }
+
+        /* Buttons */
+        .btn-group-form {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #1e3a8a 100%);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            box-shadow: 0 4px 15px rgba(30, 64, 175, 0.3);
+        }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(30, 64, 175, 0.4);
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+        }
+
+        .btn-secondary-custom {
+            background: var(--light-bg);
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            padding: 12px 28px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+
+        .btn-secondary-custom:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Alert messages */
+        .alert-box {
+            padding: 16px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid;
+            animation: slideIn 0.3s ease;
+        }
+
+        .alert-success {
+            background: #f0fdf4;
+            color: #166534;
+            border-color: #22c55e;
+        }
+
+        .alert-error {
+            background: #fef2f2;
+            color: #991b1b;
+            border-color: #ef4444;
+        }
+
+        .alert-warning {
+            background: #fffbeb;
+            color: #92400e;
+            border-color: #fbbf24;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Schema details */
+        .schema-section {
+            background: var(--light-bg);
+            border: 2px dashed var(--border-light);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .schema-section summary {
+            font-weight: 600;
+            color: var(--primary-color);
+            cursor: pointer;
+            padding: 10px;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .schema-section summary:hover {
+            background: rgba(30, 64, 175, 0.05);
+            border-radius: 8px;
+        }
+
+        .schema-code {
+            background: #1e293b;
+            color: #94a3b8;
+            padding: 16px;
+            border-radius: 8px;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            margin-top: 12px;
+            line-height: 1.5;
+        }
+
+        .schema-code .key {
+            color: #60a5fa;
+        }
+
+        .schema-code .string {
+            color: #86efac;
+        }
+
+        .schema-code .null {
+            color: #f87171;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .card-modern {
+                padding: 24px;
+            }
+
+            .btn-group-form {
+                flex-direction: column;
+            }
+
+            .btn-primary-custom, .btn-secondary-custom {
+                width: 100%;
+            }
+        }
+
+        /* Accessibility */
+        .form-control:disabled {
+            background-color: #f1f5f9;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        button:focus {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+
+        /* Loading state */
+        .btn-loading {
+            position: relative;
+            color: transparent;
+        }
+
+        .btn-loading::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            top: 50%;
+            left: 50%;
+            margin-left: -8px;
+            margin-top: -8px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🚂 Railway Track Fittings</h1>
+        <p>Vendor QR Generation System</p>
+        <span class="badge-sih">Smart India Hackathon 2025 • SIH 25021</span>
+    </div>
+
+    <div class="main-container">
+        <!-- Alert Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert-box alert-{{ category }}">
+                        <strong>
+                            {% if category == 'error' %}
+                                ❌ Error:
+                            {% elif category == 'success' %}
+                                ✅ Success:
+                            {% else %}
+                                ⚠️ Warning:
+                            {% endif %}
+                        </strong>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Main Form -->
+        <div class="card-modern">
+            <h2>Generate QR Code</h2>
+            
+            <form method="post" action="{{ url_for('create') }}" id="vendorForm">
+                <!-- Item Type -->
+                <div class="form-group">
+                    <label for="type">
+                        <span style="color: var(--danger-color);">*</span> Item Type
+                    </label>
+                    <select id="type" name="type" class="form-select" required>
+                        <option value="" disabled selected>Select item type</option>
+                        {% for t in valid_types %}
+                            <option value="{{ t }}">
+                                {% if t == 'rail_clip' %}
+                                    🔗 Rail Clip
+                                {% elif t == 'liner' %}
+                                    📦 Liner
+                                {% elif t == 'rail_pad' %}
+                                    🛡️ Rail Pad
+                                {% elif t == 'sleeper' %}
+                                    🪵 Sleeper
+                                {% endif %}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- Vendor Name -->
+                <div class="form-group">
+                    <label for="vendor">
+                        <span style="color: var(--danger-color);">*</span> Vendor Name
+                    </label>
+                    <input 
+                        id="vendor"
+                        name="vendor"
+                        type="text"
+                        class="form-control"
+                        placeholder="e.g., ACME Manufacturing Corp"
+                        required
+                        maxlength="100"
+                    />
+                </div>
+
+                <!-- Lot Number -->
+                <div class="form-group">
+                    <label for="lot">
+                        <span style="color: var(--danger-color);">*</span> Lot Number
+                    </label>
+                    <input 
+                        id="lot"
+                        name="lot"
+                        type="text"
+                        class="form-control"
+                        placeholder="e.g., LOT-2025-Q1-001"
+                        required
+                        maxlength="100"
+                    />
+                </div>
+
+                <!-- Buttons -->
+                <div class="btn-group-form">
+                    <button type="submit" class="btn-primary-custom">
+                        ✨ Generate QR & Register
+                    </button>
+                    <button type="reset" class="btn-secondary-custom">
+                        Clear Form
+                    </button>
+                </div>
+            </form>
+
+            <!-- Schema Information -->
+            <details class="schema-section">
+                <summary>
+                    <span>📋</span>
+                    View Database Schema
+                </summary>
+                <div class="schema-code">
+{
+  <span class="key">"unique_id"</span>: <span class="string">"RTF-abc123de-xyz789ab"</span>,
+  <span class="key">"type"</span>: <span class="string">"rail_clip | liner | rail_pad | sleeper"</span>,
+  <span class="key">"DOM"</span>: <span class="string">"2025-01-15T10:30:00Z"</span>,  <span class="null">// Date of Manufacture</span>
+  <span class="key">"DOI"</span>: <span class="null">null</span>,  <span class="null">// Date of Installation</span>
+  <span class="key">"expiry_date"</span>: <span class="string">"2035-01-15T10:30:00Z"</span>,
+  <span class="key">"warranty_date"</span>: <span class="string">"2030-01-15T10:30:00Z"</span>,
+  <span class="key">"health"</span>: <span class="string">"100%"</span>,
+  <span class="key">"last_inspection_date"</span>: <span class="null">null</span>,
+  <span class="key">"next_inspection_date"</span>: <span class="null">null</span>,
+  <span class="key">"metadata"</span>: {
+    <span class="key">"vendor"</span>: <span class="string">"ACME Corp"</span>,
+    <span class="key">"lot"</span>: <span class="string">"L-2025-01"</span>
+  }
+}
+                </div>
+            </details>
+        </div>
+
+        <!-- Footer -->
+        <div style="text-align: center; padding: 20px; color: var(--text-muted); font-size: 0.9rem;">
+            <p>🔐 Your credentials are secure. Unique IDs are generated locally and stored encrypted.</p>
+            <p style="margin-top: 10px; font-size: 0.85rem;">
+                © 2025 Railway Track Asset Lifecycle Management System
+            </p>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Form validation
+        document.getElementById('vendorForm').addEventListener('submit', function(e) {
+            const itemType = document.getElementById('type').value;
+            const vendor = document.getElementById('vendor').value.trim();
+            const lot = document.getElementById('lot').value.trim();
+
+            if (!itemType) {
+                alert('Please select an item type');
+                e.preventDefault();
+                return;
+            }
+
+            if (!vendor) {
+                alert('Please enter vendor name');
+                e.preventDefault();
+                return;
+            }
+
+            if (!lot) {
+                alert('Please enter lot number');
+                e.preventDefault();
+                return;
+            }
+
+            // Disable button and show loading state
+            const submitBtn = this.querySelector('[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.classList.add('btn-loading');
+            submitBtn.textContent = 'Generating...';
+        });
+    </script>
+</body>
+</html>

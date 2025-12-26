@@ -1,0 +1,21 @@
+# Core Web Framework
+Flask==3.0.3
+flask-pymongo==2.3.0
+pymongo==4.8.0
+python-dotenv==1.0.1
+
+# Image Processing & QR Code Handling
+qrcode==7.4.2
+Pillow==11.0.0
+opencv-python-headless==4.10.0.84
+
+# Production Server
+gunicorn==23.0.0
+
+# Security & Utilities
+Werkzeug==3.0.1
+pip>=25.2
+
+# Optional: Frontend utilities (Bootstrap 5 + Tailwind CSS via CDN - no build needed)
+# Tailwind CSS and Bootstrap 5 are loaded via CDN in HTML templates
+
