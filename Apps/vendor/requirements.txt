@@ -5,13 +5,12 @@ qrcode==7.4.2
 pillow==10.4.0
 python-dotenv==1.0.1
 
+# Authentication & Security
+Flask-Login==0.6.3
+Flask-WTF==1.2.1
+bcrypt==4.2.0
+
 # Production Server
 gunicorn==23.0.0
-
-# Security & Utilities
 Werkzeug==3.0.1
 pip>=25.2
-
-# Optional: Frontend utilities (Bootstrap 5 + Tailwind CSS via CDN - no build needed)
-# Tailwind CSS and Bootstrap 5 are loaded via CDN in HTML templates
-

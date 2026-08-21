@@ -1,21 +1,18 @@
 # Core Web Framework
 Flask==3.0.3
-flask-pymongo==2.3.0
 pymongo==4.8.0
 python-dotenv==1.0.1
-
-# Image Processing & QR Code Handling
-qrcode==7.4.2
 Pillow==11.0.0
-opencv-python-headless==4.10.0.84
+
+# Authentication & Security
+Flask-Login==0.6.3
+Flask-WTF==1.2.1
+bcrypt==4.2.0
 
 # Production Server
 gunicorn==23.0.0
-
-# Security & Utilities
 Werkzeug==3.0.1
 pip>=25.2
 
-# Optional: Frontend utilities (Bootstrap 5 + Tailwind CSS via CDN - no build needed)
-# Tailwind CSS and Bootstrap 5 are loaded via CDN in HTML templates
-
+# Note: opencv-python-headless removed — QR scanning is now done in the browser
+# using html5-qrcode JS library. Pillow is used for server-side image validation.
