@@ -3,408 +3,286 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Railway Authority – Asset Tracking System</title>
-    
-    <!-- Bootstrap 5 -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
+    <title>Railway Authority – Search Asset</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Fix #6 — html5-qrcode for in-browser camera scanning (no server blocking) -->
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
     <style>
         :root {
-            --primary-color: #1e40af;
-            --secondary-color: #0f766e;
-            --danger-color: #dc2626;
-            --light-bg: #f8fafc;
-            --card-bg: #ffffff;
-            --text-dark: #1e293b;
-            --text-muted: #64748b;
-            --border-light: #e2e8f0;
+            --teal: #0f766e; --teal-dark: #0d5c56; --teal-light: #0d9488;
+            --primary: #1e40af;
+            --bg: #f1f5f9; --card: #ffffff; --text: #1e293b;
+            --muted: #64748b; --border: #e2e8f0;
+            --danger: #dc2626; --success: #16a34a; --warning: #ea580c;
+        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+        /* Nav */
+        .topnav {
+            background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+            padding: 0 30px; height: 64px;
+            display: flex; align-items: center; justify-content: space-between;
+            box-shadow: 0 2px 20px rgba(15,118,110,0.3);
+        }
+        .brand { color: white; font-weight: 700; font-size: 1.05rem; display: flex; align-items: center; gap: 10px; }
+        .nav-right { display: flex; align-items: center; gap: 14px; }
+        .user-pill {
+            color: rgba(255,255,255,0.85); font-size: 0.82rem; font-weight: 500;
+            background: rgba(255,255,255,0.12); padding: 5px 12px;
+            border-radius: 20px; border: 1px solid rgba(255,255,255,0.2);
+        }
+        .btn-logout {
+            background: rgba(255,255,255,0.15); color: white;
+            border: 1px solid rgba(255,255,255,0.25); padding: 6px 14px;
+            border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+            text-decoration: none; transition: all 0.2s; font-family: 'Inter', sans-serif;
+        }
+        .btn-logout:hover { background: rgba(255,255,255,0.25); }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+            padding: 50px 20px 80px; text-align: center; color: white;
+        }
+        .hero h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 10px; }
+        .hero p { opacity: 0.8; font-size: 1rem; font-weight: 300; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+            color: white; padding: 6px 16px; border-radius: 20px;
+            font-size: 0.8rem; font-weight: 600; margin-top: 14px;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            color: var(--text-dark);
-            min-height: 100vh;
-            padding: 20px;
-        }
-
-        /* Header */
-        .header {
-            background: linear-gradient(135deg, var(--secondary-color) 0%, #0d9488 100%);
-            color: white;
-            padding: 50px 20px;
-            text-align: center;
-            border-radius: 20px;
-            margin-bottom: 40px;
-            box-shadow: 0 10px 40px rgba(15, 118, 110, 0.15);
-        }
-
-        .header h1 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 10px;
-            letter-spacing: -0.5px;
-        }
-
-        .header p {
-            font-size: 1.1rem;
-            opacity: 0.95;
-            margin: 0;
-            font-weight: 300;
-        }
-
-        .badge-authority {
-            display: inline-block;
-            background: rgba(255, 255, 255, 0.2);
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            margin-top: 12px;
-            backdrop-filter: blur(10px);
-        }
-
-        /* Main container */
-        .main-container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
+        /* Container */
+        .container { max-width: 720px; margin: -40px auto 60px; padding: 0 20px; }
 
         /* Card */
-        .card-modern {
-            background: var(--card-bg);
-            border: none;
-            border-radius: 16px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-            padding: 40px;
-            transition: box-shadow 0.3s ease, transform 0.3s ease;
-        }
+        .card { background: var(--card); border-radius: 20px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); overflow: hidden; margin-bottom: 20px; }
+        .card-body { padding: 36px; }
+        .card-title { font-size: 1.2rem; font-weight: 700; color: var(--teal); margin-bottom: 4px; }
+        .card-subtitle { font-size: 0.85rem; color: var(--muted); margin-bottom: 28px; }
 
-        .card-modern:hover {
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
-            transform: translateY(-2px);
-        }
-
-        .card-modern h2 {
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin-bottom: 30px;
-            color: var(--secondary-color);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .card-modern h2::before {
-            content: '';
-            display: inline-block;
-            width: 6px;
-            height: 24px;
-            background: var(--secondary-color);
-            border-radius: 3px;
-        }
-
-        /* Form groups */
-        .form-section {
-            margin-bottom: 40px;
-        }
-
-        .form-section-title {
-            font-size: 1rem;
-            font-weight: 700;
-            color: var(--primary-color);
-            margin-bottom: 20px;
-            padding-bottom: 12px;
-            border-bottom: 2px solid var(--border-light);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        label {
-            display: block;
-            font-weight: 600;
-            margin-bottom: 10px;
-            color: var(--text-dark);
-            font-size: 0.95rem;
-        }
-
-        .form-control {
-            border: 2px solid var(--border-light);
-            border-radius: 10px;
-            padding: 12px 16px;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-            background-color: var(--light-bg);
-            color: var(--text-dark);
-        }
-
-        .form-control:focus {
-            border-color: var(--secondary-color);
-            background-color: white;
-            box-shadow: 0 0 0 0.2rem rgba(15, 118, 110, 0.1);
-            outline: none;
-        }
-
-        .form-control::placeholder {
-            color: var(--text-muted);
-        }
-
-        /* Buttons */
-        .button-group {
-            display: flex;
-            gap: 12px;
-            margin-top: 35px;
-        }
-
-        .btn-primary-custom {
-            background: linear-gradient(135deg, var(--secondary-color) 0%, #0d9488 100%);
-            color: white;
-            border: none;
-            padding: 14px 32px;
-            border-radius: 10px;
-            font-weight: 600;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            flex: 1;
-            box-shadow: 0 4px 15px rgba(15, 118, 110, 0.3);
-        }
-
-        .btn-primary-custom:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(15, 118, 110, 0.4);
-            background: linear-gradient(135deg, #0d9488 0%, var(--secondary-color) 100%);
-        }
-
-        .btn-secondary-custom {
-            background: var(--light-bg);
-            color: var(--secondary-color);
-            border: 2px solid var(--secondary-color);
-            padding: 12px 28px;
-            border-radius: 10px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            flex: 1;
-        }
-
-        .btn-secondary-custom:hover {
-            background: var(--secondary-color);
-            color: white;
-            transform: translateY(-2px);
-        }
-
-        /* Alert messages */
-        .alert-box {
-            padding: 16px 20px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            border-left: 4px solid;
+        /* Alerts */
+        .alert {
+            padding: 14px 18px; border-radius: 10px; margin-bottom: 22px;
+            font-size: 0.88rem; border-left: 4px solid;
             animation: slideIn 0.3s ease;
         }
+        @keyframes slideIn { from { opacity:0; transform:translateY(-8px); } to { opacity:1; transform:translateY(0); } }
+        .alert-danger  { background:#fef2f2; color:#991b1b; border-color:#ef4444; }
+        .alert-success { background:#f0fdf4; color:#166534; border-color:#22c55e; }
+        .alert-warning { background:#fffbeb; color:#92400e; border-color:#fbbf24; }
+        .alert-info    { background:#eff6ff; color:#1e40af; border-color:#3b82f6; }
 
-        .alert-success {
-            background: #f0fdf4;
-            color: #166534;
-            border-color: #22c55e;
+        /* Form */
+        .form-group { margin-bottom: 22px; }
+        label { display: block; font-weight: 600; font-size: 0.88rem; color: var(--text); margin-bottom: 8px; }
+        .form-control {
+            width: 100%; padding: 12px 16px;
+            border: 2px solid var(--border); border-radius: 10px;
+            font-size: 0.95rem; font-family: 'Inter', sans-serif;
+            color: var(--text); background: #f8fafc; transition: all 0.25s; outline: none;
+        }
+        .form-control::placeholder { color: #94a3b8; }
+        .form-control:focus { border-color: var(--teal); background: white; box-shadow: 0 0 0 3px rgba(15,118,110,0.1); }
+
+        .divider {
+            display: flex; align-items: center; gap: 16px;
+            color: var(--muted); font-size: 0.82rem; font-weight: 600;
+            margin: 28px 0;
+        }
+        .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+        /* Buttons */
+        .btn-row { display: flex; gap: 12px; margin-top: 28px; }
+        .btn-primary {
+            flex: 1; padding: 13px;
+            background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+            color: white; border: none; border-radius: 10px;
+            font-size: 0.95rem; font-weight: 700; font-family: 'Inter', sans-serif;
+            cursor: pointer; transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(15,118,110,0.3);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(15,118,110,0.4); }
+
+        /* Camera scanner section */
+        .scanner-card { background: var(--card); border-radius: 20px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); overflow: hidden; }
+        .scanner-body { padding: 36px; }
+        .scanner-title { font-size: 1.1rem; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+        .scanner-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 24px; }
+
+        #qr-reader {
+            width: 100%; border-radius: 12px; overflow: hidden;
+            border: 2px solid var(--border); display: none;
+        }
+        #qr-result {
+            margin-top: 16px; padding: 14px 18px;
+            background: #f0fdf4; color: #166534;
+            border: 1px solid #22c55e; border-radius: 10px;
+            font-size: 0.9rem; display: none;
         }
 
-        .alert-danger {
-            background: #fef2f2;
-            color: #991b1b;
-            border-color: #ef4444;
+        .btn-scan {
+            width: 100%; padding: 13px;
+            background: linear-gradient(135deg, var(--primary) 0%, #1e3a8a 100%);
+            color: white; border: none; border-radius: 10px;
+            font-size: 0.95rem; font-weight: 700; font-family: 'Inter', sans-serif;
+            cursor: pointer; transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(30,64,175,0.3);
         }
-
-        .alert-warning {
-            background: #fffbeb;
-            color: #92400e;
-            border-color: #fbbf24;
+        .btn-scan:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(30,64,175,0.4); }
+        .btn-stop {
+            width: 100%; padding: 13px; margin-top: 10px;
+            background: white; color: var(--danger);
+            border: 2px solid var(--danger); border-radius: 10px;
+            font-size: 0.92rem; font-weight: 600; font-family: 'Inter', sans-serif;
+            cursor: pointer; transition: all 0.25s; display: none;
         }
+        .btn-stop:hover { background: var(--danger); color: white; }
 
-        .alert-info {
-            background: #eff6ff;
-            color: #1e40af;
-            border-color: #3b82f6;
-        }
+        .hint { font-size: 0.78rem; color: var(--muted); margin-top: 5px; }
 
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Info box */
-        .info-box {
-            background: var(--light-bg);
-            padding: 16px;
-            border-radius: 10px;
-            border-left: 4px solid var(--primary-color);
-            margin-bottom: 20px;
-            font-size: 0.95rem;
-            color: var(--text-muted);
-        }
-
-        .info-box strong {
-            color: var(--text-dark);
-        }
-
-        /* Responsive */
-        @media (max-width: 640px) {
-            .header h1 {
-                font-size: 1.8rem;
-            }
-
-            .card-modern {
-                padding: 24px;
-            }
-
-            .button-group {
-                flex-direction: column;
-            }
-
-            .btn-primary-custom, .btn-secondary-custom {
-                width: 100%;
-            }
-        }
-
-        /* Accessibility */
-        button:focus {
-            outline: 2px solid var(--secondary-color);
-            outline-offset: 2px;
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 1.6rem; }
+            .card-body, .scanner-body { padding: 24px; }
+            .btn-row { flex-direction: column; }
         }
     </style>
 </head>
 <body>
-    <div class="header">
-        <h1>🚆 Railway Authority System</h1>
-        <p>Track Asset Lifecycle & Inspections</p>
-        <span class="badge-authority">Indian Railways • Asset Tracking Management</span>
+
+    <!-- Top Nav -->
+    <nav class="topnav">
+        <div class="brand">🚆 Railway Authority</div>
+        <div class="nav-right">
+            <div class="user-pill">👤 {{ current_user.name }}</div>
+            <a href="{{ url_for('logout') }}" class="btn-logout">Sign Out</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <div class="hero">
+        <h1>🔍 Search Asset Record</h1>
+        <p>Track lifecycle, inspections & health of railway components</p>
+        <span class="hero-badge">Indian Railways · Asset Tracking · SIH 25021</span>
     </div>
 
-    <div class="main-container">
-        <!-- Alert Messages -->
+    <div class="container">
+
+        <!-- Alerts -->
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
                 {% for category, message in messages %}
-                    <div class="alert-box alert-{{ category }}">
-                        <strong>
-                            {% if category == 'danger' %}
-                                ❌ Error:
-                            {% elif category == 'success' %}
-                                ✅ Success:
-                            {% elif category == 'warning' %}
-                                ⚠️ Warning:
-                            {% else %}
-                                ℹ️ Info:
-                            {% endif %}
-                        </strong>
-                        {{ message }}
-                    </div>
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
                 {% endfor %}
             {% endif %}
         {% endwith %}
 
-        <!-- Main Card -->
-        <div class="card-modern">
-            <h2>Search Asset Record</h2>
+        <!-- Search Card (Method 1: ID + Method 2: Upload) -->
+        <div class="card">
+            <div class="card-body">
+                <div class="card-title">🔑 Search by ID or QR Upload</div>
+                <div class="card-subtitle">Enter the unique asset ID or upload a QR code image to look up a record.</div>
 
-            <div class="info-box">
-                <strong>💡 Tip:</strong> Search using Unique ID or upload a QR code to retrieve the complete asset lifecycle history.
-            </div>
+                <form method="POST" enctype="multipart/form-data" id="searchForm">
+                    <!-- CSRF Token — Fix #16 -->
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
-            <form method="POST" enctype="multipart/form-data" id="searchForm">
-                <!-- Method 1: Unique ID -->
-                <div class="form-section">
-                    <div class="form-section-title">
-                        <span>🔑</span> Method 1: Unique ID Search
-                    </div>
+                    <!-- Unique ID input -->
                     <div class="form-group">
-                        <label for="unique_id">Enter Unique ID</label>
-                        <input 
-                            type="text" 
-                            id="unique_id"
-                            name="unique_id" 
-                            class="form-control" 
+                        <label for="unique_id">Asset Unique ID</label>
+                        <input
+                            type="text" id="unique_id" name="unique_id"
+                            class="form-control"
                             placeholder="e.g., RTF-abc123de-xyz789ab"
                             maxlength="100"
-                        />
+                        >
                     </div>
-                </div>
 
-                <!-- Divider -->
-                <div style="text-align: center; margin: 30px 0; color: var(--text-muted);">
-                    <p style="margin: 0;">— OR —</p>
-                </div>
+                    <div class="divider">OR</div>
 
-                <!-- Method 2: QR Code Upload -->
-                <div class="form-section">
-                    <div class="form-section-title">
-                        <span>📱</span> Method 2: Upload QR Code
-                    </div>
+                    <!-- QR Upload — Fix #3 validation hint -->
                     <div class="form-group">
                         <label for="qr_file">Upload QR Code Image</label>
-                        <input 
-                            type="file" 
-                            id="qr_file"
-                            name="qr_file" 
-                            class="form-control" 
-                            accept="image/*"
-                        />
-                        <small style="color: var(--text-muted); display: block; margin-top: 8px;">
-                            📸 Supported formats: PNG, JPG, GIF (max 5MB)
-                        </small>
+                        <input
+                            type="file" id="qr_file" name="qr_file"
+                            class="form-control"
+                            accept=".png,.jpg,.jpeg,.gif,.bmp,.webp"
+                        >
+                        <div class="hint">PNG, JPG, GIF, BMP, WEBP only · Max 5 MB</div>
                     </div>
-                </div>
 
-                <!-- Buttons -->
-                <div class="button-group">
-                    <button type="submit" class="btn-primary-custom">
-                        🔍 Search Record
-                    </button>
-                    <a href="{{ url_for('scan_qr') }}" class="btn-secondary-custom" style="text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px;">
-                        📷 Scan with Camera
-                    </a>
-                </div>
-            </form>
-
-            <!-- Footer Note -->
-            <div style="margin-top: 30px; padding: 16px; background: var(--light-bg); border-radius: 10px; font-size: 0.9rem; color: var(--text-muted);">
-                <strong style="color: var(--text-dark);">🛡️ Security Notice:</strong> This system retrieves asset information from secure databases. All transactions are logged for audit purposes.
+                    <div class="btn-row">
+                        <button type="submit" class="btn-primary">🔍 Search Record</button>
+                    </div>
+                </form>
             </div>
         </div>
+
+        <!-- Camera QR Scanner (Fix #6 — fully in-browser, no server blocking) -->
+        <div class="scanner-card">
+            <div class="scanner-body">
+                <div class="scanner-title">📷 Camera QR Scanner</div>
+                <div class="scanner-sub">Use your device camera to scan a QR code directly in the browser — no server processing needed.</div>
+
+                <button id="startBtn" class="btn-scan" onclick="startScanner()">📷 Start Camera Scanner</button>
+                <button id="stopBtn"  class="btn-stop" onclick="stopScanner()">⏹ Stop Scanner</button>
+
+                <div id="qr-reader" style="margin-top: 16px;"></div>
+                <div id="qr-result"></div>
+            </div>
+        </div>
+
     </div>
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    
     <script>
-        document.getElementById('searchForm').addEventListener('submit', function(e) {
-            const uniqueId = document.getElementById('unique_id').value.trim();
-            const qrFile = document.getElementById('qr_file').files.length > 0;
+        let html5QrCode = null;
 
-            if (!uniqueId && !qrFile) {
+        function startScanner() {
+            document.getElementById('qr-reader').style.display = 'block';
+            document.getElementById('startBtn').style.display = 'none';
+            document.getElementById('stopBtn').style.display = 'block';
+
+            html5QrCode = new Html5Qrcode("qr-reader");
+            html5QrCode.start(
+                { facingMode: "environment" },
+                { fps: 10, qrbox: { width: 250, height: 250 } },
+                (decodedText) => {
+                    // QR decoded — stop scanner and redirect
+                    stopScanner();
+                    const res = document.getElementById('qr-result');
+                    res.style.display = 'block';
+                    res.innerHTML = `✅ QR scanned: <strong>${decodedText}</strong> — redirecting…`;
+                    window.location.href = "/view/" + encodeURIComponent(decodedText);
+                },
+                (errorMessage) => { /* scan errors — ignore */ }
+            ).catch(err => {
+                document.getElementById('qr-reader').style.display = 'none';
+                document.getElementById('startBtn').style.display = 'block';
+                document.getElementById('stopBtn').style.display = 'none';
+                alert("Camera error: " + err + "\nPlease allow camera access or use the upload method.");
+            });
+        }
+
+        function stopScanner() {
+            if (html5QrCode) {
+                html5QrCode.stop().catch(() => {});
+                html5QrCode = null;
+            }
+            document.getElementById('qr-reader').style.display = 'none';
+            document.getElementById('startBtn').style.display = 'block';
+            document.getElementById('stopBtn').style.display = 'none';
+        }
+
+        // Basic client-side validation
+        document.getElementById('searchForm').addEventListener('submit', function(e) {
+            const id   = document.getElementById('unique_id').value.trim();
+            const file = document.getElementById('qr_file').files.length > 0;
+            if (!id && !file) {
                 e.preventDefault();
-                alert('Please either enter a Unique ID or upload a QR code');
-                return;
+                alert('Please enter a Unique ID or upload a QR code image.');
             }
         });
     </script>
